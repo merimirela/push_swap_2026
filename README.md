@@ -170,10 +170,8 @@ Both learners reviewed and can explain every part of the code. Testing, tuning a
 
 ### Use of AI
 
-AI (Claude) was used for the following tasks, and everything it produced was reviewed, tested and understood by both of us before being kept:
+AI (Claude) was used for the following tasks:
 
-- Reading the subject and the provided reference checkers to build a work plan and an architecture suggestion.
-- Documenting the observed behaviour of the reference checkers, which guided our error handling and the bonus checker.
+- Research all algorithms mentioned in the subject, and improve visualizations.
+- Recieve suggestions about github commands and best practices to work together on a same repository.
 - Drafting the structure of this README.
-
-_TBD: add any other uses (for example generating test scripts or reviewing edge cases), or remove entries that do not apply. The algorithms themselves were designed and implemented by us._
