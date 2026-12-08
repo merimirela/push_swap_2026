@@ -1,20 +1,20 @@
 NAME = push_swap
 
-CC == cc
+CC = cc
 
 CFLAGS = -Wall -Wextra -Werror
 
 SRCS = 
 
-OBJS = &(SRCS:%.c=%.o)
+OBJS = $(SRCS:%.c=%.o)
 
-%.o: %.cc
+%.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	ar rc $(NAME) $^
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
 clean:
 	rm -f $(OBJS)

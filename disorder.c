@@ -3,13 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: meivanov <meivanov@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: gcampos <gcampos@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:38:05 by meivanov          #+#    #+#             */
-/*   Updated: 2026/12/07 17:39:04 by meivanov         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:09:03 by gcampos          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <push_swap.h>
+#include "push_swap.h"
 
 //calculate disorder 
