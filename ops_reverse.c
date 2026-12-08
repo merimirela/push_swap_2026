@@ -6,7 +6,7 @@
 /*   By: gcampos <gcampos@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:46:55 by meivanov          #+#    #+#             */
-/*   Updated: 2026/12/08 20:54:40 by gcampos          ###   ########.fr       */
+/*   Updated: 2026/12/08 23:23:06 by gcampos          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,4 +33,29 @@ void	reverse(t_stack **stack)
 	}
 	hold_last->next = *stack;
 	*stack = hold_last;
+}
+
+void	reverse_move(t_stack **a, t_stack **b, t_ops_count **op, char *ops_flag)
+{
+	if (ops_flag[0] == 'r' && ops_flag[1] == 'r' && ops_flag[2] == 'a')
+	{
+		reverse(a);
+		(*op)->rra++;
+		(*op)->total_ops_count++;
+	}
+	else if (ops_flag[0] == 'r' && ops_flag[1] == 'r' && ops_flag[2] == 'b')
+	{
+		reverse(b);
+		(*op)->rrb++;
+		(*op)->total_ops_count++;
+	}
+	else if (ops_flag[0] == 'r' && ops_flag[1] == 'r' && ops_flag[2] == 'r')
+	{
+		reverse(a);
+		reverse(b);
+		(*op)->rrr++;
+		(*op)->total_ops_count++;
+	}
+	ft_putstr_fd(ops_flag, 1);
+	ft_putstr_fd("\n", 1);
 }
