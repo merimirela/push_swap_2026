@@ -3,13 +3,34 @@
 /*                                                        :::      ::::::::   */
 /*   ops_reverse.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: meivanov <meivanov@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: gcampos <gcampos@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:46:55 by meivanov          #+#    #+#             */
-/*   Updated: 2026/12/07 17:47:31 by meivanov         ###   ########.fr       */
+/*   Updated: 2026/12/08 20:54:40 by gcampos          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
 //reverse ops
+
+void	reverse(t_stack **stack)
+{
+	t_stack	*hold_bottom;
+	t_stack	*hold_last;
+
+	hold_bottom = *stack;
+	hold_last = NULL;
+	while (hold_bottom->next)
+	{
+		if (!hold_bottom->next->next)
+		{
+			hold_last = hold_bottom->next;
+			hold_bottom->next = NULL;
+			break ;
+		}
+		hold_bottom = hold_bottom->next;
+	}
+	hold_last->next = *stack;
+	*stack = hold_last;
+}

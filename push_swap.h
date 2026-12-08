@@ -18,12 +18,13 @@ typedef struct s_operators_counter
 	int	sa;
 	int	sb;
 	int	ss;
+	int	total_ops_count;
 }	t_ops_count;
 
 typedef struct s_stack_node
 {
 	int						value;
-	int						index;
+	int						rank;
 	struct s_stack_node		*next;
 }	t_stack;
 
