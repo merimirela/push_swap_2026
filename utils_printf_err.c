@@ -6,7 +6,7 @@
 /*   By: gcampos <gcampos@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:54:49 by gcampos           #+#    #+#             */
-/*   Updated: 2026/12/09 17:45:44 by gcampos          ###   ########.fr       */
+/*   Updated: 2026/12/09 22:03:05 by gcampos          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,6 @@ void	ft_printf(const char *str, ...)
 {
 	va_list	args;
 	int		i;
-	int		len;
 
 	va_start(args, str);
 	i = 0;
@@ -38,7 +37,7 @@ void	ft_printf(const char *str, ...)
 			ft_print_args(&args, str[i]);
 		}
 		else
-			ft_pfputchar(str[i]);
+			ft_putchar_fd(str[i], 2);
 		i++;
 	}
 	va_end(args);
