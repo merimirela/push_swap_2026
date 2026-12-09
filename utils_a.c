@@ -6,7 +6,7 @@
 /*   By: gcampos <gcampos@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 14:36:18 by gcampos           #+#    #+#             */
-/*   Updated: 2026/12/09 17:10:14 by gcampos          ###   ########.fr       */
+/*   Updated: 2026/12/09 19:32:20 by gcampos          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,4 +50,18 @@ void	ft_putnbr_fd(int n, int fd)
 	if (nb >= 10)
 		ft_putnbr_fd(nb / 10, fd);
 	ft_putchar_fd((nb % 10) + '0', fd);
+}
+
+void	ft_bzero(void *s, size_t n)
+{
+	unsigned char	*str;
+	size_t			i;
+
+	str = s;
+	i = 0;
+	while (i < n)
+	{
+		str[i] = 0;
+		i++;
+	}
 }

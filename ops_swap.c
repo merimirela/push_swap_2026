@@ -6,19 +6,17 @@
 /*   By: gcampos <gcampos@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:41:02 by meivanov          #+#    #+#             */
-/*   Updated: 2026/12/09 16:17:48 by gcampos          ###   ########.fr       */
+/*   Updated: 2026/12/09 20:54:37 by gcampos          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-//swap operations
-
 void	swap(t_stack **stack)
 {
 	int	temp;
 
-	if (!*stack || !(*stack)->next)
+	if (!stack || !*stack || !(*stack)->next)
 		return ;
 	temp = (*stack)->value;
 	(*stack)->value = (*stack)->next->value;
@@ -28,26 +26,26 @@ void	swap(t_stack **stack)
 	(*stack)->next->rank = temp;
 }
 
-void	swap_move(t_stack **a, t_stack **b, t_ops_count *op, char *ops_flag)
+void	swap_move(t_data *data, char *ops_flag)
 {
 	if (ops_flag[0] == 's' && ops_flag[1] == 'a')
 	{
-		swap(a);
-		op->sa++;
-		op->total_ops_count++;
+		swap(&data->a);
+		data->ops.sa++;
+		data->ops.total_ops_count++;
 	}
 	else if (ops_flag[0] == 's' && ops_flag[1] == 'b')
 	{
-		swap(b);
-		op->sb++;
-		op->total_ops_count++;
+		swap(&data->b);
+		data->ops.sb++;
+		data->ops.total_ops_count++;
 	}
 	else if (ops_flag[0] == 's' && ops_flag[1] == 's')
 	{
-		swap(a);
-		swap(b);
-		op->ss++;
-		op->total_ops_count++;
+		swap(&data->a);
+		swap(&data->b);
+		data->ops.ss++;
+		data->ops.total_ops_count++;
 	}
 	ft_putstr_fd(ops_flag, 1);
 	ft_putstr_fd("\n", 1);

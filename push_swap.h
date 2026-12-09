@@ -7,8 +7,21 @@
 # include <limits.h>
 
 //structs
-typedef struct s_operators_counter
+
+typedef enum e_strategy
 {
+	SIMPLE,
+	MEDIUM,
+	COMPLEX,
+	ADAPTIVE,
+	INVALID
+}	t_strategy;
+
+typedef	struct s_operators_counter
+{
+	int	sa;
+	int	sb;
+	int	ss;
 	int	pa;
 	int	pb;
 	int	ra;
@@ -17,9 +30,6 @@ typedef struct s_operators_counter
 	int	rra;
 	int	rrb;
 	int	rrr;
-	int	sa;
-	int	sb;
-	int	ss;
 	int	total_ops_count;
 }	t_ops_count;
 
@@ -30,17 +40,42 @@ typedef struct s_stack_node
 	struct s_stack_node		*next;
 }	t_stack;
 
+typedef struct s_data
+{
+	t_stack		*a;
+	t_stack		*b;
+	t_ops_count	ops;
+	t_strategy	strategy;
+	int			is_bench;
+}	t_data;
+
 
 //functions
+
+/* ops funcitons */
+void	push(t_stack **from, t_stack **to);
+void	push_move(t_data *data, char *ops_flag);
+void	reverse(t_stack **stack);
+void	reverse_move(t_data *data, char *ops_flag);
+void	rotate(t_stack **stack);
+void	rotate_move(t_data *data, char *ops_flag);
+void	swap(t_stack **stack);
+void	swap_move(t_data *data, char *ops_flag);
+
+/* init_structs.c */
+void	init_data(t_data *data);
+t_stack	*init_stack(int value);
+
 
 /* utils_printf.c */
 void	ft_print_args(va_list *args, const char type);
 void	ft_printf(const char *str, ...);
 
-/* utils.c */
+/* utils_a.c */
 size_t	ft_strlen(const char *s);
-void	ft_putchar_fd(char c, int fd);
+void	ft_putchar_fd(int c, int fd);
 void	ft_putstr_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
+void	ft_bzero(void *s, size_t n);
 
 #endif
