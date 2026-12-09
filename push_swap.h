@@ -34,8 +34,8 @@ typedef struct s_stack_node
 //functions
 
 /* utils_printf.c */
-int	ft_print_args(va_list *args, const char type);
-int	ft_printf(const char *str, ...);
+void	ft_print_args(va_list *args, const char type);
+void	ft_printf(const char *str, ...);
 
 /* utils.c */
 size_t	ft_strlen(const char *s);

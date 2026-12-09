@@ -6,29 +6,23 @@
 /*   By: gcampos <gcampos@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:54:49 by gcampos           #+#    #+#             */
-/*   Updated: 2026/12/09 16:55:56 by gcampos          ###   ########.fr       */
+/*   Updated: 2026/12/09 17:14:29 by gcampos          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_print_args(va_list *args, const char type)
+void	ft_print_args(va_list *args, const char type)
 {
-	int	len;
-
-	len = 0;
 	if (type == 'c')
-		len += ft_pfputchar(va_arg(*args, int));
+		ft_putchar_fd(va_arg(*args, int), 2);
 	else if (type == 's')
-		len += ft_pfputstr(va_arg(*args, char *));
+		ft_putstr_fd(va_arg(*args, char *), 2);
 	else if (type == 'd' || type == 'i')
-		len += ft_pfputnbr(va_arg(*args, int));
-	else if (type == 'u')
-		len += ft_pfputbase(va_arg(*args, unsigned int), "0123456789");
-	return (len);
+		ft_putnbr_fd(va_arg(*args, int), 2);
 }
 
-int	ft_printf(const char *str, ...)
+void	ft_printf(const char *str, ...)
 {
 	va_list	args;
 	int		i;
@@ -36,23 +30,16 @@ int	ft_printf(const char *str, ...)
 
 	va_start(args, str);
 	i = 0;
-	len = 0;
 	while (str[i])
 	{
 		if (str[i] == '%')
 		{
-			if (!str[i + 1])
-			{
-				va_end(args);
-				return (-1);
-			}
 			i++;
-			len += ft_print_args(&args, str[i]);
+			ft_print_args(&args, str[i]);
 		}
 		else
-			len += ft_pfputchar(str[i]);
+			ft_pfputchar(str[i]);
 		i++;
 	}
 	va_end(args);
-	return (len);
 }
