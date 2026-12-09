@@ -6,7 +6,7 @@
 /*   By: gcampos <gcampos@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:41:02 by meivanov          #+#    #+#             */
-/*   Updated: 2026/12/09 16:01:16 by gcampos          ###   ########.fr       */
+/*   Updated: 2026/12/09 16:17:48 by gcampos          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,6 @@ void	swap_move(t_stack **a, t_stack **b, t_ops_count *op, char *ops_flag)
 		op->ss++;
 		op->total_ops_count++;
 	}
-	ft_putstr(ops_flag);
-	ft_putstr("\n");
+	ft_putstr_fd(ops_flag, 1);
+	ft_putstr_fd("\n", 1);
 }

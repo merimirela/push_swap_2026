@@ -6,7 +6,7 @@
 /*   By: gcampos <gcampos@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:45:15 by meivanov          #+#    #+#             */
-/*   Updated: 2026/12/09 16:00:22 by gcampos          ###   ########.fr       */
+/*   Updated: 2026/12/09 16:16:40 by gcampos          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 //rotate ops
 
-t_stack	*ft_lstlast(t_stack *stack)
+static t_stack	*ft_lstlast(t_stack *stack)
 {
 	while (stack)
 	{
