@@ -6,7 +6,7 @@
 /*   By: gcampos <gcampos@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:46:55 by meivanov          #+#    #+#             */
-/*   Updated: 2026/12/09 15:58:41 by gcampos          ###   ########.fr       */
+/*   Updated: 2026/12/09 16:24:51 by gcampos          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,8 @@ void	reverse(t_stack **stack)
 	t_stack	*hold_bottom;
 	t_stack	*hold_last;
 
+	if (!stack || !*stack || !(*stack)->next)
+		return ;
 	hold_bottom = *stack;
 	hold_last = NULL;
 	while (hold_bottom->next)
