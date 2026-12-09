@@ -6,7 +6,7 @@
 /*   By: gcampos <gcampos@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:41:02 by meivanov          #+#    #+#             */
-/*   Updated: 2026/12/08 23:07:25 by gcampos          ###   ########.fr       */
+/*   Updated: 2026/12/09 16:01:16 by gcampos          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,26 +28,26 @@ void	swap(t_stack **stack)
 	(*stack)->next->rank = temp;
 }
 
-void	swap_move(t_stack **a, t_stack **b, t_ops_count **op, char *ops_flag)
+void	swap_move(t_stack **a, t_stack **b, t_ops_count *op, char *ops_flag)
 {
 	if (ops_flag[0] == 's' && ops_flag[1] == 'a')
 	{
 		swap(a);
-		(*op)->sa++;
-		(*op)->total_ops_count++;
+		op->sa++;
+		op->total_ops_count++;
 	}
 	else if (ops_flag[0] == 's' && ops_flag[1] == 'b')
 	{
 		swap(b);
-		(*op)->sb++;
-		(*op)->total_ops_count++;
+		op->sb++;
+		op->total_ops_count++;
 	}
 	else if (ops_flag[0] == 's' && ops_flag[1] == 's')
 	{
 		swap(a);
 		swap(b);
-		(*op)->ss++;
-		(*op)->total_ops_count++;
+		op->ss++;
+		op->total_ops_count++;
 	}
 	ft_putstr(ops_flag);
 	ft_putstr("\n");
