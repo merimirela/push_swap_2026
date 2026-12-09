@@ -6,7 +6,7 @@
 /*   By: gcampos <gcampos@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:45:15 by meivanov          #+#    #+#             */
-/*   Updated: 2026/12/08 23:04:34 by gcampos          ###   ########.fr       */
+/*   Updated: 2026/12/09 16:00:22 by gcampos          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,26 +39,26 @@ void	rotate(t_stack **stack)
 	temp_last->next = temp_first;
 }
 
-void	rotate_move(t_stack **a, t_stack **b, t_ops_count **op, char *ops_flag)
+void	rotate_move(t_stack **a, t_stack **b, t_ops_count *op, char *ops_flag)
 {
 	if (ops_flag[0] == 'r' && ops_flag[1] == 'a')
 	{
 		rotate(a);
-		(*op)->ra++;
-		(*op)->total_ops_count++;
+		op->ra++;
+		op->total_ops_count++;
 	}
 	else if (ops_flag[0] == 'r' && ops_flag[1] == 'b')
 	{
 		rotate(b);
-		(*op)->rb++;
-		(*op)->total_ops_count++;
+		op->rb++;
+		op->total_ops_count++;
 	}
 	else if (ops_flag[0] == 'r' && ops_flag[1] == 'r' && ops_flag[2] == '\0')
 	{
 		rotate(a);
 		rotate(b);
-		(*op)->rr++;
-		(*op)->total_ops_count++;
+		op->rr++;
+		op->total_ops_count++;
 	}
 	ft_putstr_fd(ops_flag, 1);
 	ft_putstr_fd("\n", 1);
