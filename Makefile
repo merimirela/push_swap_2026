@@ -4,7 +4,8 @@ CC = cc
 
 CFLAGS = -Wall -Wextra -Werror
 
-SRCS = 
+SRCS = ops_push.c ops_reverse.c ops_rotate.c ops_swap.c init_structs.c utils_a.c \
+		utils_b.c flags.c main.c utils_printf_err.c
 
 OBJS = $(SRCS:%.c=%.o)
 
