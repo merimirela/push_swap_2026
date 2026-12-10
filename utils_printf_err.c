@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils_printf_err.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gcampos <gcampos@student.42porto.com>      +#+  +:+       +#+        */
+/*   By: meivanov <meivanov@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:54:49 by gcampos           #+#    #+#             */
-/*   Updated: 2026/12/09 22:03:05 by gcampos          ###   ########.fr       */
+/*   Updated: 2026/12/10 19:56:00 by meivanov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@ void	ft_print_args(va_list *args, const char type)
 		ft_putstr_fd(va_arg(*args, char *), 2);
 	else if (type == 'd' || type == 'i')
 		ft_putnbr_fd(va_arg(*args, int), 2);
+	else
+		ft_putchar_fd('%', 2);
 }
 
 void	ft_printf(const char *str, ...)
@@ -31,7 +33,7 @@ void	ft_printf(const char *str, ...)
 	i = 0;
 	while (str[i])
 	{
-		if (str[i] == '%')
+		if (str[i] == '%' && str[i + 1] != '\0')
 		{
 			i++;
 			ft_print_args(&args, str[i]);
