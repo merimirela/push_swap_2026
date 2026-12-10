@@ -6,7 +6,7 @@
 /*   By: meivanov <meivanov@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 21:56:48 by gcampos           #+#    #+#             */
-/*   Updated: 2026/12/10 15:14:56 by meivanov         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:39:29 by meivanov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,8 +97,8 @@ void	bring_to_top_b(t_data *data, int rank);
 /* Meri bench.c*/
 void	print_bench(t_data *data);
 
-/* Meri TODO disorder.c*/
-double		compute_disorder(t_stack*stack_a);
+/* Meri disorder.c*/
+double		compute_disorder(t_stack* stack_a);
 
 /* flags.c */
 t_strategy	flag_strategy(char *arg);
