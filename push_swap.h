@@ -6,7 +6,7 @@
 /*   By: meivanov <meivanov@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 21:56:48 by gcampos           #+#    #+#             */
-/*   Updated: 2026/12/10 18:39:29 by meivanov         ###   ########.fr       */
+/*   Updated: 2026/12/12 16:27:09 by meivanov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,7 @@ typedef struct s_move
 }	t_move;
 
 /* Meri: TODOS that may be useful to think and decide
-void	run_strategy(t_data *data);
+// in disorder.c void	pick_strategy(t_data *data);
 void	sort_simple(t_data *data);
 void	sort_small(t_data *data);
 void	sort_medium(t_data *data);
@@ -99,9 +99,11 @@ void	print_bench(t_data *data);
 
 /* Meri disorder.c*/
 double		compute_disorder(t_stack* stack_a);
+void		pick_strategy;
 
 /* flags.c */
 t_strategy	flag_strategy(char *arg);
+void	bench_flag(t_data *data, char *arg);
 
 /* free_error */
 void	free_stack(t_stack **stack);
