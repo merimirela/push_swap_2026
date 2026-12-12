@@ -6,7 +6,7 @@
 /*   By: gcampos <gcampos@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 21:56:48 by gcampos           #+#    #+#             */
-/*   Updated: 2026/12/12 16:27:09 by meivanov         ###   ########.fr       */
+/*   Updated: 2026/12/12 17:11:49 by gcampos          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,7 @@ typedef struct s_data
 	t_strategy	strategy;
 	double		disorder;
 	int			is_bench;
+	int			is_strategy;
 }	t_data;
 
 //Meri Struct to hold data for simple strategy
@@ -103,7 +104,7 @@ void		pick_strategy;
 
 /* flags.c */
 t_strategy	flag_strategy(char *arg);
-void	bench_flag(t_data *data, char *arg);
+void		bench_flag(t_data *data, char *arg);
 
 /* free_error */
 void		free_stack(t_stack **stack);
@@ -124,9 +125,10 @@ void		rotate_move(t_data *data, char *ops_flag);
 void		swap(t_stack **stack);
 void		swap_move(t_data *data, char *ops_flag);
 
-/* Meri parse */ 
-void		parse_args(int	argc, char **argv, t_data *data);
-void		parse_flag(t_data *data, char *arg);
+/* Meri parse */
+//void		parse_flag(t_data *data, char *arg);
+void		parse_numbers(t_data *data, char *str);
+void		parse_args(t_data *data, char **argv);
 
 /* Meri stack */
 int			stack_size(t_stack *stack);

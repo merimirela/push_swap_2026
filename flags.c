@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   flags.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: meivanov <meivanov@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: gcampos <gcampos@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 20:11:53 by meivanov          #+#    #+#             */
-/*   Updated: 2026/12/12 16:25:54 by meivanov         ###   ########.fr       */
+/*   Updated: 2026/12/12 17:03:33 by gcampos          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,9 +35,8 @@ void	bench_flag(t_data *data, char *arg)
 		return ;
 	}
 	strategy = flag_strategy(arg);
-	{
-		if(strategy == INVALID)
-			free_error(data);
-	}
+	if (strategy == INVALID || data->is_strategy != 0)
+		free_error(data);
 	data->strategy = strategy;
+	data->is_strategy = 1;
 }

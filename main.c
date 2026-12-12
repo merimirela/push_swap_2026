@@ -6,7 +6,7 @@
 /*   By: gcampos <gcampos@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:15:33 by meivanov          #+#    #+#             */
-/*   Updated: 2026/12/12 12:33:55 by gcampos          ###   ########.fr       */
+/*   Updated: 2026/12/12 17:10:56 by gcampos          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,6 @@
 int	main(int argc, char **argv)
 {
 	t_data	data;
-
-	init_data(&data);
 	
 	if (argc < 2)
 	{
@@ -25,6 +23,8 @@ int	main(int argc, char **argv)
 		ft_printf("Example: ./a.out 5 4 3 2 1\n");
 		return (1);
 	}
+	init_data(&data);
+	parse_args()
 	free_data(&data);
 	return (0);
 }
