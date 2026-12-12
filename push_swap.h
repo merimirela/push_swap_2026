@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: meivanov <meivanov@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: gcampos <gcampos@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 21:56:48 by gcampos           #+#    #+#             */
 /*   Updated: 2026/12/12 16:27:09 by meivanov         ###   ########.fr       */
@@ -95,7 +95,7 @@ void	bring_to_top_b(t_data *data, int rank);
 */
 
 /* Meri bench.c*/
-void	print_bench(t_data *data);
+void		print_bench(t_data *data);
 
 /* Meri disorder.c*/
 double		compute_disorder(t_stack* stack_a);
@@ -106,9 +106,9 @@ t_strategy	flag_strategy(char *arg);
 void	bench_flag(t_data *data, char *arg);
 
 /* free_error */
-void	free_stack(t_stack **stack);
-void	free_data(t_data *data);
-void	free_error(t_data *data);
+void		free_stack(t_stack **stack);
+void		free_data(t_data *data);
+void		free_error(t_data *data);
 
 /* init_structs.c */
 void		init_data(t_data *data);
@@ -129,10 +129,10 @@ void		parse_args(int	argc, char **argv, t_data *data);
 void		parse_flag(t_data *data, char *arg);
 
 /* Meri stack */
-int		stack_size(t_stack *stack);
-int		add_back(t_stack **stack, int value);
-int		has_value(t_stack *stack, int value);
-int		is_sorted(t_stack *stack);
+int			stack_size(t_stack *stack);
+int			has_value(t_stack *stack, int value);
+int			is_sorted(t_stack *stack);
+void		stack_add_back(t_stack **stack, t_stack *new_node);
 void		assign_ranks(t_stack *stack);
 
 /* utils_printf.c */
@@ -150,7 +150,7 @@ void		ft_bzero(void *s, size_t n);
 int			ft_strncmp(const char *s1, const char *s2, size_t n);
 
 /* utils_printf_err.c */
-void	ft_print_args(va_list *args, const char type);
-void	ft_printf(const char *str, ...);
+void		ft_print_args(va_list *args, const char type);
+void		ft_printf(const char *str, ...);
 
 #endif

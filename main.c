@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: meivanov <meivanov@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: gcampos <gcampos@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:15:33 by meivanov          #+#    #+#             */
-/*   Updated: 2026/12/10 18:35:36 by meivanov         ###   ########.fr       */
+/*   Updated: 2026/12/12 12:33:55 by gcampos          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,6 @@ int	main(int argc, char **argv)
 		ft_printf("Example: ./a.out 5 4 3 2 1\n");
 		return (1);
 	}
-//	free_data();
+	free_data(&data);
 	return (0);
 }
