@@ -6,7 +6,7 @@
 /*   By: meivanov <meivanov@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 18:39:23 by meivanov          #+#    #+#             */
-/*   Updated: 2026/12/10 19:59:50 by meivanov         ###   ########.fr       */
+/*   Updated: 2026/12/12 16:26:54 by meivanov         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,9 @@ static	void print_disorder(double disorder)
 
 static	void	print_strategy(t_data data)
 {
-	//strategy type / complexity class
-	//think of adaptive selector
+//	if (t_strategy = SIMPLE)
+//		return ("Simple");
+	
 }
 
 // \u221A -unicode for square root
@@ -46,6 +47,7 @@ void	print_bench(t_data *data)
 	ft_printf("[bench] ");
 	
 }
+
 /*
 int	main(void)
 {
